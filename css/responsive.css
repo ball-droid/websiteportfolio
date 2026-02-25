@@ -1,0 +1,221 @@
+/* ========================================
+   Responsive Styles
+   ======================================== */
+
+/* Tablet */
+@media (max-width: 1024px) {
+    .hero-container {
+        grid-template-columns: 1fr;
+        gap: var(--space-3xl);
+        text-align: center;
+    }
+
+    .hero-content {
+        order: 1;
+    }
+
+    .hero-visual {
+        order: 2;
+    }
+
+    .hero-description {
+        max-width: 100%;
+        margin-left: auto;
+        margin-right: auto;
+    }
+
+    .hero-buttons {
+        justify-content: center;
+    }
+
+    .hero-social {
+        justify-content: center;
+    }
+
+    .hero-titles {
+        justify-content: center;
+    }
+
+    .hero-name {
+        font-size: var(--font-size-4xl);
+    }
+
+    .code-window {
+        max-width: 500px;
+        margin: 0 auto;
+        transform: none;
+    }
+
+    .about-grid {
+        grid-template-columns: 1fr;
+        gap: var(--space-3xl);
+    }
+
+    .about-image-wrapper {
+        text-align: center;
+    }
+
+    .skills-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .skills-grid> :last-child {
+        grid-column: auto;
+    }
+
+    .portfolio-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .org-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .contact-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* Mobile */
+@media (max-width: 768px) {
+    html {
+        font-size: 14px;
+    }
+
+    .container {
+        padding: 0 var(--space-lg);
+    }
+
+    .section {
+        padding: var(--space-4xl) 0;
+    }
+
+    /* Mobile Nav */
+    .nav-toggle {
+        display: flex;
+    }
+
+    .nav-menu {
+        position: fixed;
+        top: 0;
+        right: -100%;
+        width: 280px;
+        height: 100vh;
+        background: var(--bg-secondary);
+        flex-direction: column;
+        padding: calc(var(--navbar-height) + var(--space-xl)) var(--space-xl) var(--space-xl);
+        gap: var(--space-xs);
+        transition: right var(--transition-base);
+        border-left: 1px solid var(--border-color);
+        box-shadow: var(--shadow-xl);
+        z-index: var(--z-modal);
+    }
+
+    .nav-menu.active {
+        right: 0;
+    }
+
+    .nav-link {
+        padding: var(--space-md);
+        font-size: var(--font-size-base);
+        border-radius: var(--border-radius-md);
+    }
+
+    .nav-link:hover,
+    .nav-link.active {
+        background: var(--bg-glass);
+    }
+
+    .nav-link::after {
+        display: none;
+    }
+
+    /* Hero Mobile */
+    .hero-name {
+        font-size: var(--font-size-3xl);
+    }
+
+    .hero-greeting {
+        justify-content: center;
+    }
+
+    .scroll-indicator {
+        display: none;
+    }
+
+    /* Section Titles */
+    .section-title {
+        font-size: var(--font-size-2xl);
+    }
+
+    /* About Section */
+    .about-image-container {
+        width: 250px;
+        height: 300px;
+    }
+
+    .about-info-grid {
+        grid-template-columns: 1fr;
+    }
+
+    /* Assignment Cards */
+    .assignments-timeline::before {
+        left: 20px;
+    }
+
+    .assignment-card {
+        padding-left: 55px;
+    }
+
+    .assignment-number {
+        width: 36px;
+        height: 36px;
+        left: 3px;
+        font-size: var(--font-size-xs);
+    }
+
+    .assignment-content {
+        padding: var(--space-xl);
+    }
+
+    /* Footer */
+    .footer-content {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .footer-links {
+        justify-content: center;
+    }
+
+    .footer-social {
+        justify-content: center;
+    }
+}
+
+/* Small Mobile */
+@media (max-width: 480px) {
+    .hero-name {
+        font-size: var(--font-size-2xl);
+    }
+
+    .hero-buttons {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .hero-buttons .btn {
+        width: 100%;
+        justify-content: center;
+    }
+
+    .about-experience-badge {
+        bottom: -10px;
+        right: -10px;
+        padding: var(--space-md);
+    }
+
+    .badge-number {
+        font-size: var(--font-size-lg);
+    }
+}

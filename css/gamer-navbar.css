@@ -1,0 +1,165 @@
+/* ============================================================
+   GAMER THEME — NAVBAR
+   ============================================================ */
+.g-navbar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: var(--nav-height);
+    z-index: 1000;
+    background: rgba(5, 8, 16, 0.85);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border-bottom: 1px solid rgba(0, 245, 255, 0.15);
+    transition: all var(--trans-normal);
+}
+
+.g-navbar.scrolled {
+    border-bottom-color: var(--neon-cyan);
+    box-shadow: 0 4px 30px rgba(0, 245, 255, 0.1);
+}
+
+.g-nav-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 2rem;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+/* Logo */
+.g-nav-logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    text-decoration: none;
+    color: var(--text-primary);
+    font-family: var(--font-display);
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+
+.g-nav-logo i {
+    font-size: 1.4rem;
+    color: var(--neon-cyan);
+    filter: drop-shadow(0 0 8px var(--neon-cyan));
+}
+
+.logo-name {
+    font-size: 1.1rem;
+}
+
+.logo-accent {
+    color: var(--neon-cyan);
+}
+
+.logo-status {
+    font-family: var(--font-mono);
+    font-size: 0.6rem;
+    padding: 2px 6px;
+    background: rgba(57, 255, 20, 0.1);
+    border: 1px solid var(--neon-green);
+    color: var(--neon-green);
+    letter-spacing: 1px;
+    text-shadow: 0 0 6px var(--neon-green);
+    border-radius: 2px;
+}
+
+/* Nav Menu */
+.g-nav-menu {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    list-style: none;
+}
+
+.g-nav-link {
+    display: block;
+    padding: 6px 14px;
+    font-family: var(--font-display);
+    font-size: 0.65rem;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    color: var(--text-secondary);
+    text-decoration: none;
+    position: relative;
+    transition: color var(--trans-fast);
+}
+
+.g-nav-link::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    width: 0;
+    height: 2px;
+    background: var(--neon-cyan);
+    box-shadow: var(--glow-cyan);
+    transform: translateX(-50%);
+    transition: width var(--trans-normal);
+}
+
+.g-nav-link:hover,
+.g-nav-link.active {
+    color: var(--neon-cyan);
+    text-shadow: 0 0 8px rgba(0, 245, 255, 0.5);
+}
+
+.g-nav-link:hover::after,
+.g-nav-link.active::after {
+    width: 100%;
+}
+
+/* Mobile toggle */
+.g-nav-toggle {
+    display: none;
+    flex-direction: column;
+    gap: 5px;
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 6px;
+}
+
+.g-nav-toggle span {
+    display: block;
+    width: 24px;
+    height: 2px;
+    background: var(--neon-cyan);
+    box-shadow: 0 0 6px var(--neon-cyan);
+    transition: all var(--trans-normal);
+    border-radius: 2px;
+}
+
+/* Mobile menu */
+@media (max-width: 768px) {
+    .g-nav-toggle {
+        display: flex;
+    }
+
+    .g-nav-menu {
+        position: fixed;
+        top: var(--nav-height);
+        left: 0;
+        right: 0;
+        flex-direction: column;
+        background: rgba(5, 8, 16, 0.97);
+        border-bottom: 1px solid rgba(0, 245, 255, 0.2);
+        padding: 20px 0;
+        gap: 0;
+        transform: translateY(-110%);
+        transition: transform var(--trans-normal);
+    }
+
+    .g-nav-menu.open {
+        transform: translateY(0);
+    }
+
+    .g-nav-link {
+        padding: 14px 2rem;
+        font-size: 0.8rem;
+    }
+}

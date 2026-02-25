@@ -1,0 +1,274 @@
+/* ========================================
+   Portfolio Section
+   ======================================== */
+.portfolio-section {
+    position: relative;
+}
+
+/* Filter Buttons */
+.portfolio-filters {
+    display: flex;
+    justify-content: center;
+    gap: var(--space-md);
+    margin-bottom: var(--space-3xl);
+    flex-wrap: wrap;
+}
+
+.filter-btn {
+    padding: var(--space-sm) var(--space-xl);
+    border: 1px solid var(--border-color);
+    border-radius: var(--border-radius-full);
+    background: transparent;
+    color: var(--text-secondary);
+    font-family: var(--font-primary);
+    font-size: var(--font-size-sm);
+    font-weight: 500;
+    cursor: pointer;
+    transition: all var(--transition-base);
+}
+
+.filter-btn:hover,
+.filter-btn.active {
+    background: var(--gradient-primary);
+    border-color: transparent;
+    color: white;
+    box-shadow: var(--shadow-glow-sm);
+}
+
+/* Portfolio Grid */
+.portfolio-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: var(--space-2xl);
+    margin-bottom: var(--space-4xl);
+}
+
+/* Center the last item if it's an odd number (like 3 projects) */
+.portfolio-grid>.portfolio-card:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+    width: 100%;
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+/* Portfolio Card */
+.portfolio-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: var(--border-radius-lg);
+    overflow: hidden;
+    transition: all var(--transition-base);
+}
+
+.portfolio-card:hover {
+    border-color: var(--border-color-hover);
+    box-shadow: var(--shadow-glow-sm);
+    transform: translateY(-8px);
+}
+
+.portfolio-card.hidden {
+    display: none;
+}
+
+/* Portfolio Image */
+.portfolio-image {
+    position: relative;
+    height: 220px;
+    overflow: hidden;
+}
+
+.portfolio-image-placeholder {
+    width: 100%;
+    height: 100%;
+    background: var(--gradient-card);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 3rem;
+    color: var(--accent-primary);
+    opacity: 0.4;
+    transition: all var(--transition-base);
+}
+
+.portfolio-card:hover .portfolio-image-placeholder {
+    transform: scale(1.05);
+    opacity: 0.6;
+}
+
+/* Overlay */
+.portfolio-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(10, 14, 26, 0.85);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-md);
+    opacity: 0;
+    transition: opacity var(--transition-base);
+}
+
+.portfolio-card:hover .portfolio-overlay {
+    opacity: 1;
+}
+
+.portfolio-action {
+    width: 48px;
+    height: 48px;
+    border-radius: var(--border-radius-full);
+    border: 2px solid rgba(255, 255, 255, 0.3);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-size: var(--font-size-md);
+    transition: all var(--transition-base);
+    transform: translateY(20px);
+}
+
+.portfolio-card:hover .portfolio-action {
+    transform: translateY(0);
+}
+
+.portfolio-action:hover {
+    background: var(--accent-primary);
+    border-color: var(--accent-primary);
+    color: white;
+}
+
+.portfolio-action:nth-child(2) {
+    transition-delay: 0.1s;
+}
+
+/* Portfolio Info */
+.portfolio-info {
+    padding: var(--space-xl);
+}
+
+.portfolio-info h3 {
+    font-size: var(--font-size-lg);
+    font-weight: 700;
+    color: var(--text-primary);
+    margin-bottom: var(--space-sm);
+}
+
+.portfolio-info p {
+    font-size: var(--font-size-sm);
+    color: var(--text-secondary);
+    margin-bottom: var(--space-md);
+    line-height: 1.7;
+}
+
+.portfolio-tech {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-sm);
+}
+
+.portfolio-tech span {
+    padding: 2px var(--space-sm);
+    background: var(--bg-glass);
+    border: 1px solid var(--border-color);
+    border-radius: var(--border-radius-sm);
+    font-size: var(--font-size-xs);
+    color: var(--accent-primary-light);
+    font-family: var(--font-mono);
+}
+
+/* Organization Section */
+.organization-section {
+    padding-top: var(--space-3xl);
+    border-top: 1px solid var(--border-color);
+}
+
+.org-title {
+    font-size: var(--font-size-xl);
+    font-weight: 700;
+    color: var(--text-primary);
+    margin-bottom: var(--space-2xl);
+    display: flex;
+    align-items: center;
+    gap: var(--space-md);
+}
+
+.org-title i {
+    color: var(--accent-primary-light);
+}
+
+.org-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: var(--space-xl);
+}
+
+/* Centered org grid - for single card */
+.org-grid-centered {
+    display: flex;
+    justify-content: center;
+    gap: var(--space-xl);
+}
+
+.org-grid-centered .org-card {
+    max-width: 420px;
+    width: 100%;
+}
+
+.org-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: var(--border-radius-lg);
+    padding: var(--space-2xl);
+    transition: all var(--transition-base);
+    text-align: center;
+}
+
+.org-card:hover {
+    border-color: var(--border-color-hover);
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-glow-sm);
+}
+
+.org-icon {
+    width: 64px;
+    height: 64px;
+    border-radius: var(--border-radius-full);
+    background: var(--gradient-primary);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto var(--space-lg);
+    font-size: var(--font-size-xl);
+    color: #0a0a0a;
+}
+
+.org-card h4 {
+    font-size: var(--font-size-md);
+    font-weight: 700;
+    color: var(--text-primary);
+    margin-bottom: var(--space-sm);
+}
+
+.org-role {
+    display: block;
+    font-size: var(--font-size-sm);
+    color: var(--accent-primary-light);
+    font-weight: 500;
+    margin-bottom: var(--space-xs);
+}
+
+.org-period {
+    display: block;
+    font-size: var(--font-size-xs);
+    color: var(--text-tertiary);
+    margin-bottom: var(--space-md);
+    font-family: var(--font-mono);
+}
+
+.org-card p {
+    font-size: var(--font-size-sm);
+    color: var(--text-secondary);
+    line-height: 1.7;
+}

@@ -1,0 +1,270 @@
+/* ============================================================
+   GAMER THEME — BASE STYLES
+   ============================================================ */
+*,
+*::before,
+*::after {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: var(--nav-height);
+}
+
+body.gamer-body {
+    background-color: var(--bg-primary);
+    color: var(--text-primary);
+    font-family: var(--font-body);
+    font-size: 16px;
+    line-height: 1.6;
+    overflow-x: hidden;
+}
+
+/* Scanlines overlay */
+.scanlines {
+    position: fixed;
+    inset: 0;
+    background: repeating-linear-gradient(0deg,
+            transparent,
+            transparent 2px,
+            rgba(0, 245, 255, 0.015) 2px,
+            rgba(0, 245, 255, 0.015) 4px);
+    pointer-events: none;
+    z-index: 9999;
+}
+
+/* Particle Canvas */
+#particle-canvas {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 0;
+    opacity: 0.4;
+}
+
+/* Container */
+.g-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 2rem;
+    position: relative;
+    z-index: 1;
+}
+
+/* Neon text utilities */
+.neon-text {
+    color: var(--neon-cyan);
+    text-shadow: var(--glow-cyan);
+}
+
+.neon-cyan {
+    color: var(--neon-cyan);
+}
+
+.neon-purple {
+    color: var(--neon-purple);
+}
+
+.neon-green {
+    color: var(--neon-green);
+}
+
+/* Scrollbar */
+::-webkit-scrollbar {
+    width: 6px;
+}
+
+::-webkit-scrollbar-track {
+    background: var(--bg-secondary);
+}
+
+::-webkit-scrollbar-thumb {
+    background: var(--neon-cyan);
+    border-radius: 3px;
+    box-shadow: var(--glow-cyan);
+}
+
+/* Selection */
+::selection {
+    background: var(--neon-cyan);
+    color: var(--bg-primary);
+}
+
+/* G-Section base */
+.g-section {
+    padding: 100px 0;
+    position: relative;
+    z-index: 1;
+}
+
+.skills-dark {
+    background: var(--bg-secondary);
+}
+
+/* Section header */
+.g-section-header {
+    text-align: center;
+    margin-bottom: 60px;
+}
+
+.g-section-tag {
+    font-family: var(--font-mono);
+    font-size: 0.85rem;
+    color: var(--neon-cyan);
+    letter-spacing: 3px;
+    display: block;
+    margin-bottom: 12px;
+    opacity: 0.9;
+}
+
+.g-section-title {
+    font-family: var(--font-display);
+    font-size: clamp(2rem, 5vw, 3rem);
+    font-weight: 800;
+    letter-spacing: 4px;
+    color: var(--text-primary);
+    margin-bottom: 12px;
+}
+
+.g-section-sub {
+    font-size: 1rem;
+    color: var(--text-secondary);
+    font-family: var(--font-body);
+}
+
+/* === Gamer Buttons === */
+.g-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 12px 28px;
+    font-family: var(--font-display);
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-decoration: none;
+    border: none;
+    cursor: pointer;
+    transition: all var(--trans-normal);
+    clip-path: polygon(12px 0%, 100% 0%, calc(100% - 12px) 100%, 0% 100%);
+    position: relative;
+    overflow: hidden;
+}
+
+.g-btn::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.15), transparent);
+    transition: left 0.4s ease;
+}
+
+.g-btn:hover::before {
+    left: 100%;
+}
+
+.g-btn-primary {
+    background: linear-gradient(135deg, var(--neon-cyan), #0088aa);
+    color: var(--bg-primary);
+    box-shadow: 0 0 20px rgba(0, 245, 255, 0.5);
+}
+
+.g-btn-primary:hover {
+    box-shadow: 0 0 40px rgba(0, 245, 255, 0.8);
+    transform: translateY(-2px);
+}
+
+.g-btn-outline {
+    background: transparent;
+    color: var(--neon-cyan);
+    border: 1px solid var(--neon-cyan);
+    box-shadow: inset 0 0 10px rgba(0, 245, 255, 0.1), 0 0 10px rgba(0, 245, 255, 0.2);
+}
+
+.g-btn-outline:hover {
+    background: rgba(0, 245, 255, 0.1);
+    box-shadow: inset 0 0 20px rgba(0, 245, 255, 0.2), 0 0 20px rgba(0, 245, 255, 0.4);
+    transform: translateY(-2px);
+}
+
+.g-btn-sm {
+    padding: 8px 20px;
+    font-size: 0.7rem;
+    background: linear-gradient(135deg, var(--neon-cyan), #0088aa);
+    color: var(--bg-primary);
+    box-shadow: 0 0 15px rgba(0, 245, 255, 0.4);
+}
+
+.g-btn-sm:hover {
+    box-shadow: 0 0 30px rgba(0, 245, 255, 0.7);
+    transform: translateY(-2px);
+}
+
+/* Animate on scroll */
+.animate-on-scroll {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+}
+
+.animate-on-scroll.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Back to top */
+.g-back-top {
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    width: 46px;
+    height: 46px;
+    background: var(--bg-card);
+    border: 1px solid var(--neon-cyan);
+    color: var(--neon-cyan);
+    font-size: 1rem;
+    cursor: pointer;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+    transition: all var(--trans-normal);
+    clip-path: polygon(8px 0%, 100% 0%, calc(100% - 8px) 100%, 0% 100%);
+    box-shadow: 0 0 15px rgba(0, 245, 255, 0.3);
+}
+
+.g-back-top:hover {
+    background: var(--neon-cyan);
+    color: var(--bg-primary);
+    box-shadow: var(--glow-cyan);
+}
+
+.g-back-top.show {
+    display: flex;
+}
+
+/* Blink animation */
+.blink {
+    animation: blink 1s step-end infinite;
+}
+
+@keyframes blink {
+
+    0%,
+    100% {
+        opacity: 1;
+    }
+
+    50% {
+        opacity: 0;
+    }
+}

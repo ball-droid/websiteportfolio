@@ -1,0 +1,648 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description"
+        content="GamerProfile — Portfolio Muhammad Iqbal, Backend & AI/ML Engineer with gamer soul.">
+    <meta name="keywords" content="portofolio, backend developer, AI/ML, gamer, programmer">
+    <meta name="author" content="Muhammad Iqbal">
+    <title>BALL-DROID // PLAYER PROFILE</title>
+
+    <!-- Google Fonts - Gaming Style -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800;900&family=Rajdhani:wght@300;400;500;600;700&family=Share+Tech+Mono&display=swap"
+        rel="stylesheet">
+
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <!-- Gamer Theme CSS -->
+    <link rel="stylesheet" href="css/gamer-variables.css">
+    <link rel="stylesheet" href="css/gamer-base.css">
+    <link rel="stylesheet" href="css/gamer-navbar.css">
+    <link rel="stylesheet" href="css/gamer-hero.css">
+    <link rel="stylesheet" href="css/gamer-sections.css">
+    <link rel="stylesheet" href="css/gamer-animations.css">
+</head>
+
+<body class="gamer-body">
+
+    <!-- Scanline Overlay -->
+    <div class="scanlines"></div>
+
+    <!-- Particle Canvas -->
+    <canvas id="particle-canvas"></canvas>
+
+    <!-- ==================== NAVBAR ==================== -->
+    <nav id="navbar" class="g-navbar">
+        <div class="g-nav-container">
+            <a href="#home" class="g-nav-logo">
+                <i class="fas fa-gamepad"></i>
+                <span class="logo-name">BALL<span class="logo-accent">-DROID</span></span>
+                <span class="logo-status online">● ONLINE</span>
+            </a>
+            <ul class="g-nav-menu" id="nav-menu">
+                <li><a href="#home" class="g-nav-link active" data-key="[HOME]">HOME</a></li>
+                <li><a href="#profil" class="g-nav-link" data-key="[F1]">PROFILE</a></li>
+                <li><a href="#skills" class="g-nav-link" data-key="[F2]">SKILL TREE</a></li>
+                <li><a href="#penugasan" class="g-nav-link" data-key="[F3]">MISSIONS</a></li>
+                <li><a href="#portofolio" class="g-nav-link" data-key="[F4]">ACHIEVEMENTS</a></li>
+                <li><a href="#kontak" class="g-nav-link" data-key="[F5]">JOIN PARTY</a></li>
+            </ul>
+            <button class="g-nav-toggle" id="nav-toggle" aria-label="Toggle Navigation">
+                <span></span><span></span><span></span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- ==================== HERO ==================== -->
+    <section id="home" class="g-hero">
+        <div class="hero-grid-bg"></div>
+
+        <!-- Floating HUD elements -->
+        <div class="hud-element hud-tl">
+            <span class="hud-label">SYSTEM</span>
+            <span class="hud-value blink">READY</span>
+        </div>
+        <div class="hud-element hud-tr">
+            <span class="hud-label">SERVER</span>
+            <span class="hud-value">BANDUNG-01</span>
+        </div>
+        <div class="hud-element hud-bl">
+            <span class="hud-label">PING</span>
+            <span class="hud-value" id="ping-val">-- ms</span>
+        </div>
+        <div class="hud-element hud-br">
+            <span class="hud-label">FPS</span>
+            <span class="hud-value" id="fps-val">60</span>
+        </div>
+
+        <div class="g-hero-container">
+            <div class="g-hero-content">
+                <div class="player-tag animate-on-scroll">
+                    <span class="tag-bracket">[</span>
+                    <span class="tag-text">PLAYER ONE</span>
+                    <span class="tag-bracket">]</span>
+                </div>
+                <div class="glitch-wrapper animate-on-scroll">
+                    <h1 class="hero-name glitch" data-text="MUHAMMAD IQBAL">MUHAMMAD IQBAL</h1>
+                </div>
+                <div class="hero-class animate-on-scroll">
+                    <span class="class-prefix">&gt;&gt; CLASS: </span>
+                    <span class="typed-text" id="typed-text"></span>
+                    <span class="cursor-blink">█</span>
+                </div>
+                <p class="hero-bio animate-on-scroll">
+                    <i class="fas fa-scroll"></i>
+                    Mahasiswa bervisi tinggi yang membangun sistem backend scalable dan solusi AI/ML.
+                    Level up setiap hari — satu commit, satu achievement.
+                </p>
+
+                <!-- Player Stats Bar -->
+                <div class="player-stats animate-on-scroll">
+                    <div class="stat-bar">
+                        <span class="stat-label"><i class="fas fa-heart"></i> HP</span>
+                        <div class="stat-track">
+                            <div class="stat-fill hp-fill" style="width:100%"></div>
+                        </div>
+                        <span class="stat-val">100/100</span>
+                    </div>
+                    <div class="stat-bar">
+                        <span class="stat-label"><i class="fas fa-bolt"></i> MP</span>
+                        <div class="stat-track">
+                            <div class="stat-fill mp-fill" style="width:80%"></div>
+                        </div>
+                        <span class="stat-val">80/100</span>
+                    </div>
+                    <div class="stat-bar">
+                        <span class="stat-label"><i class="fas fa-star"></i> XP</span>
+                        <div class="stat-track">
+                            <div class="stat-fill xp-fill" style="width:65%"></div>
+                        </div>
+                        <span class="stat-val">6500/10000</span>
+                    </div>
+                </div>
+
+                <div class="g-hero-btns animate-on-scroll">
+                    <a href="#portofolio" class="g-btn g-btn-primary">
+                        <i class="fas fa-trophy"></i> VIEW ACHIEVEMENTS
+                    </a>
+                    <a href="#kontak" class="g-btn g-btn-outline">
+                        <i class="fas fa-users"></i> JOIN PARTY
+                    </a>
+                </div>
+                <div class="g-hero-social animate-on-scroll">
+                    <a href="https://github.com/ball-droid" target="_blank" class="g-social-link" aria-label="GitHub">
+                        <i class="fab fa-github"></i>
+                    </a>
+                    <a href="https://www.instagram.com/muhammadiqbal_0710" target="_blank" class="g-social-link"
+                        aria-label="Instagram">
+                        <i class="fab fa-instagram"></i>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Character Card -->
+            <div class="character-card animate-on-scroll">
+                <div class="card-header">
+                    <span class="card-title">CHARACTER INFO</span>
+                    <span class="card-level">LVL <span class="lvl-num">42</span></span>
+                </div>
+                <div class="char-avatar">
+                    <img src="iqbal.jpeg" alt="Muhammad Iqbal" class="avatar-img">
+                    <div class="avatar-ring"></div>
+                    <div class="avatar-ring ring-2"></div>
+                    <div class="rank-badge"><i class="fas fa-crown"></i> ELITE</div>
+                </div>
+                <div class="char-info">
+                    <div class="char-row">
+                        <span class="char-key">NAME</span>
+                        <span class="char-val">Muhammad Iqbal</span>
+                    </div>
+                    <div class="char-row">
+                        <span class="char-key">CLASS</span>
+                        <span class="char-val neon-cyan">Backend Engineer</span>
+                    </div>
+                    <div class="char-row">
+                        <span class="char-key">GUILD</span>
+                        <span class="char-val">Politeknik Negeri Bandung</span>
+                    </div>
+                    <div class="char-row">
+                        <span class="char-key">SERVER</span>
+                        <span class="char-val">Bandung Barat, ID</span>
+                    </div>
+                    <div class="char-row">
+                        <span class="char-key">STATUS</span>
+                        <span class="char-val status-online">● ONLINE</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="scroll-indicator">
+            <div class="scroll-icon"><i class="fas fa-chevron-down"></i></div>
+            <span>SCROLL DOWN</span>
+        </div>
+    </section>
+
+    <!-- ==================== PROFIL / PLAYER PROFILE ==================== -->
+    <section id="profil" class="g-section">
+        <div class="g-container">
+            <div class="g-section-header animate-on-scroll">
+                <span class="g-section-tag">// PLAYER_PROFILE</span>
+                <h2 class="g-section-title">TENTANG <span class="neon-text">SAYA</span></h2>
+                <p class="g-section-sub">Kenali lebih dalam karakter yang ada di balik layar</p>
+            </div>
+            <div class="profile-grid">
+                <div class="profile-img-area animate-on-scroll">
+                    <div class="profile-frame">
+                        <img src="iqbal.jpeg" alt="Muhammad Iqbal" class="profile-photo">
+                        <div class="frame-corner tl"></div>
+                        <div class="frame-corner tr"></div>
+                        <div class="frame-corner bl"></div>
+                        <div class="frame-corner br"></div>
+                    </div>
+                    <div class="profile-badge-row">
+                        <div class="p-badge"><i class="fas fa-code"></i> Coder</div>
+                        <div class="p-badge"><i class="fas fa-robot"></i> AI Dev</div>
+                        <div class="p-badge"><i class="fas fa-gamepad"></i> Gamer</div>
+                    </div>
+                </div>
+                <div class="profile-content animate-on-scroll">
+                    <h3 class="profile-heading">Mahasiswa & Backend / AI-ML Engineer</h3>
+                    <p class="profile-text">
+                        Saya adalah mahasiswa dengan <span class="neon-text">passion kuat</span> di bidang teknologi,
+                        khususnya backend development dan artificial intelligence / machine learning.
+                        Seperti seorang gamer yang terus <em>grinding</em> untuk naik level, saya
+                        selalu berusaha mengasah kemampuan dan membangun proyek-proyek yang bermanfaat.
+                    </p>
+                    <p class="profile-text">
+                        Aktif dalam organisasi kampus dan komunitas teknologi — karena seperti game multiplayer,
+                        <span class="neon-cyan">kerja tim adalah kunci kemenangan.</span>
+                    </p>
+
+                    <!-- Stats Table -->
+                    <div class="stats-table">
+                        <div class="stats-row animate-on-scroll">
+                            <div class="stat-item">
+                                <i class="fas fa-user-graduate"></i>
+                                <div>
+                                    <span class="stat-item-label">Pendidikan</span>
+                                    <span class="stat-item-val">D4 Teknik Informatika</span>
+                                </div>
+                            </div>
+                            <div class="stat-item">
+                                <i class="fas fa-university"></i>
+                                <div>
+                                    <span class="stat-item-label">Guild (Politeknik)</span>
+                                    <span class="stat-item-val">Politeknik Negeri Bandung</span>
+                                </div>
+                            </div>
+                            <div class="stat-item">
+                                <i class="fas fa-map-marker-alt"></i>
+                                <div>
+                                    <span class="stat-item-label">Server (Lokasi)</span>
+                                    <span class="stat-item-val">Bandung Barat, Indonesia</span>
+                                </div>
+                            </div>
+                            <div class="stat-item">
+                                <i class="fas fa-crosshairs"></i>
+                                <div>
+                                    <span class="stat-item-label">Main Build (Minat)</span>
+                                    <span class="stat-item-val">Backend Dev, AI/ML</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <a href="#kontak" class="g-btn g-btn-primary">
+                        <i class="fas fa-paper-plane"></i> SEND INVITE
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== SKILL TREE ==================== -->
+    <section id="skills" class="g-section skills-dark">
+        <div class="g-container">
+            <div class="g-section-header animate-on-scroll">
+                <span class="g-section-tag">// SKILL_TREE</span>
+                <h2 class="g-section-title">SKILL <span class="neon-text">TREE</span></h2>
+                <p class="g-section-sub">Kemampuan yang telah di-unlock dan dimastery</p>
+            </div>
+
+            <div class="skill-tree-grid">
+                <!-- Programming -->
+                <div class="skill-node animate-on-scroll">
+                    <div class="skill-node-header">
+                        <div class="skill-node-icon"><i class="fas fa-code"></i></div>
+                        <div>
+                            <h3>Programming Languages & Tools</h3>
+                            <span class="node-tier mastered">MASTERED</span>
+                        </div>
+                    </div>
+                    <div class="skill-tags-wrap">
+                        <span class="g-skill-tag tag-cyan"><i class="fab fa-python"></i> Python</span>
+                        <span class="g-skill-tag tag-cyan"><i class="fab fa-java"></i> Java</span>
+                        <span class="g-skill-tag tag-cyan"><i class="fas fa-copyright"></i> C</span>
+                        <span class="g-skill-tag tag-cyan"><i class="fas fa-code"></i> C++</span>
+                        <span class="g-skill-tag tag-cyan"><i class="fab fa-docker"></i> Docker</span>
+                    </div>
+                </div>
+
+                <!-- AI/ML -->
+                <div class="skill-node animate-on-scroll">
+                    <div class="skill-node-header">
+                        <div class="skill-node-icon purple-icon"><i class="fas fa-robot"></i></div>
+                        <div>
+                            <h3>AI / Machine Learning</h3>
+                            <span class="node-tier unlocking">UNLOCKING</span>
+                        </div>
+                    </div>
+                    <div class="skill-tags-wrap">
+                        <span class="g-skill-tag tag-purple"><i class="fas fa-brain"></i> TensorFlow</span>
+                        <span class="g-skill-tag tag-purple"><i class="fas fa-fire"></i> PyTorch</span>
+                        <span class="g-skill-tag tag-purple"><i class="fas fa-eye"></i> Computer Vision</span>
+                        <span class="g-skill-tag tag-purple"><i class="fas fa-network-wired"></i> Deep Learning</span>
+                    </div>
+                </div>
+
+                <!-- Soft Skills -->
+                <div class="skill-node animate-on-scroll">
+                    <div class="skill-node-header">
+                        <div class="skill-node-icon green-icon"><i class="fas fa-shield-alt"></i></div>
+                        <div>
+                            <h3>Soft Skills & Support Build</h3>
+                            <span class="node-tier active">ACTIVE</span>
+                        </div>
+                    </div>
+                    <div class="skill-tags-wrap">
+                        <span class="g-skill-tag"><i class="fas fa-microchip"></i> Artificial Intelligence</span>
+                        <span class="g-skill-tag"><i class="fas fa-cogs"></i> System Design</span>
+                        <span class="g-skill-tag"><i class="fas fa-users"></i> Kerja Tim</span>
+                        <span class="g-skill-tag"><i class="fas fa-lightbulb"></i> Problem Solving</span>
+                        <span class="g-skill-tag"><i class="fas fa-comments"></i> Komunikasi</span>
+                        <span class="g-skill-tag"><i class="fas fa-clock"></i> Time Management</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== MISSIONS (PENUGASAN) ==================== -->
+    <section id="penugasan" class="g-section">
+        <div class="g-container">
+            <div class="g-section-header animate-on-scroll">
+                <span class="g-section-tag">// MISSIONS</span>
+                <h2 class="g-section-title">MISSION <span class="neon-text">LOG</span></h2>
+                <p class="g-section-sub">Tugas-tugas yang telah diselesaikan selama perkuliahan</p>
+            </div>
+
+            <div class="mission-list">
+                <!-- Mission 2 -->
+                <div class="mission-card animate-on-scroll" id="penugasan-2">
+                    <div class="mission-id">
+                        <span class="mission-num">02</span>
+                        <span class="mission-status completed">COMPLETED</span>
+                    </div>
+                    <div class="mission-body">
+                        <div class="mission-top">
+                            <span class="mission-badge">
+                                <i class="fas fa-scroll"></i> PENUGASAN 2
+                            </span>
+                            <span class="mission-xp">+500 XP</span>
+                        </div>
+                        <h3 class="mission-title">TOR.docx — Mission Document</h3>
+                        <p class="mission-desc">
+                            <strong>Objective:</strong> Membuat desain antarmuka pengguna untuk sebuah landing page
+                            produk digital menggunakan prinsip-prinsip desain modern dan user-centered design.
+                        </p>
+                        <p class="mission-desc">
+                            <strong>Result:</strong> Berhasil membuat desain landing page responsif dan menarik dengan
+                            hierarki visual, tipografi, dan pemilihan warna yang tepat. Mendapat feedback positif dari
+                            dosen pengampu.
+                        </p>
+                        <a href="tor.docx" download class="g-btn g-btn-sm">
+                            <i class="fas fa-file-word"></i> DOWNLOAD TOR.docx
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Mission 3 -->
+                <div class="mission-card animate-on-scroll" id="penugasan-3">
+                    <div class="mission-id">
+                        <span class="mission-num">03</span>
+                        <span class="mission-status completed">COMPLETED</span>
+                    </div>
+                    <div class="mission-body">
+                        <div class="mission-top">
+                            <span class="mission-badge">
+                                <i class="fas fa-chart-bar"></i> PENUGASAN 3
+                            </span>
+                            <span class="mission-xp">+750 XP</span>
+                        </div>
+                        <h3 class="mission-title">Infografis Karier</h3>
+                        <p class="mission-desc">
+                            <strong>Objective:</strong> Mengembangkan infografis karier berbasis data yang
+                            menyajikan informasi tentang tren karier di bidang teknologi secara visual dan informatif.
+                        </p>
+                        <p class="mission-desc">
+                            <strong>Result:</strong> Berhasil membuat infografis karier dengan desain modern menggunakan
+                            Python (Matplotlib & Pillow) yang menampilkan data tren, gaji, dan jalur karier di industri
+                            teknologi.
+                        </p>
+                        <div class="infografis-widget" id="infografis-widget">
+                            <div class="widget-header">
+                                <i class="fas fa-chart-bar"></i>
+                                <span>INFOGRAFIS KARIER — A3 VIEW</span>
+                                <span class="widget-label">ASSET PREVIEW</span>
+                            </div>
+                            <div class="infografis-frame">
+                                <img src="infografis.png" alt="Infografis Karier" class="infografis-img">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Mission 4 -->
+                <div class="mission-card animate-on-scroll" id="penugasan-4">
+                    <div class="mission-id">
+                        <span class="mission-num">04</span>
+                        <span class="mission-status in-progress">IN PROGRESS</span>
+                    </div>
+                    <div class="mission-body">
+                        <div class="mission-top">
+                            <span class="mission-badge">
+                                <i class="fas fa-video"></i> PENUGASAN 4
+                            </span>
+                            <span class="mission-xp">+1000 XP</span>
+                        </div>
+                        <h3 class="mission-title">Implementasi API & Video Demo</h3>
+                        <div class="video-widget" id="video-widget">
+                            <div class="widget-header">
+                                <i class="fas fa-play-circle"></i>
+                                <span>VIDEO MISSION LOG</span>
+                                <span class="widget-label">CUTSCENE</span>
+                            </div>
+                            <div class="video-widget-body">
+                                <video controls class="video-player" id="video-player">
+                                    <source src="" type="video/mp4">
+                                    <p>Browser tidak mendukung tag video.</p>
+                                </video>
+                                <p class="video-placeholder-text">
+                                    <i class="fas fa-film"></i> Masukkan file video penugasan di sini
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== ACHIEVEMENTS (PROYEK) ==================== -->
+    <section id="portofolio" class="g-section skills-dark">
+        <div class="g-container">
+            <div class="g-section-header animate-on-scroll">
+                <span class="g-section-tag">// ACHIEVEMENTS</span>
+                <h2 class="g-section-title">ACHIEVEMENT <span class="neon-text">BOARD</span></h2>
+                <p class="g-section-sub">Proyek-proyek yang telah berhasil diselesaikan</p>
+            </div>
+
+            <div class="achievements-grid">
+                <!-- Achievement 1 -->
+                <div class="achievement-card animate-on-scroll">
+                    <div class="ach-glow"></div>
+                    <div class="ach-rarity legendary">LEGENDARY</div>
+                    <div class="ach-icon-wrap">
+                        <i class="fas fa-globe"></i>
+                    </div>
+                    <div class="ach-info">
+                        <h3>E-Commerce Website</h3>
+                        <p>Website e-commerce dengan fitur keranjang belanja dan sistem pembayaran terintegrasi.</p>
+                        <div class="ach-tags">
+                            <span>Python</span><span>Backend</span><span>API</span>
+                        </div>
+                    </div>
+                    <div class="ach-actions">
+                        <a href="#" class="ach-btn"><i class="fas fa-external-link-alt"></i> DEMO</a>
+                        <a href="#" class="ach-btn"><i class="fab fa-github"></i> CODE</a>
+                    </div>
+                </div>
+
+                <!-- Achievement 2 -->
+                <div class="achievement-card animate-on-scroll">
+                    <div class="ach-glow purple-glow"></div>
+                    <div class="ach-rarity epic">EPIC</div>
+                    <div class="ach-icon-wrap purple-icon-wrap">
+                        <i class="fas fa-tasks"></i>
+                    </div>
+                    <div class="ach-info">
+                        <h3>Task Manager App</h3>
+                        <p>Aplikasi manajemen tugas dengan fitur drag & drop, notifikasi, dan local storage.</p>
+                        <div class="ach-tags">
+                            <span>JavaScript</span><span>HTML</span><span>CSS</span>
+                        </div>
+                    </div>
+                    <div class="ach-actions">
+                        <a href="#" class="ach-btn"><i class="fas fa-external-link-alt"></i> DEMO</a>
+                        <a href="#" class="ach-btn"><i class="fab fa-github"></i> CODE</a>
+                    </div>
+                </div>
+
+                <!-- Achievement 3 -->
+                <div class="achievement-card animate-on-scroll">
+                    <div class="ach-glow green-glow"></div>
+                    <div class="ach-rarity rare">RARE</div>
+                    <div class="ach-icon-wrap green-icon-wrap">
+                        <i class="fas fa-robot"></i>
+                    </div>
+                    <div class="ach-info">
+                        <h3>ML Image Classifier</h3>
+                        <p>Aplikasi klasifikasi gambar menggunakan deep learning dan computer vision.</p>
+                        <div class="ach-tags">
+                            <span>Python</span><span>TensorFlow</span><span>CV</span>
+                        </div>
+                    </div>
+                    <div class="ach-actions">
+                        <a href="#" class="ach-btn"><i class="fas fa-external-link-alt"></i> DEMO</a>
+                        <a href="#" class="ach-btn"><i class="fab fa-github"></i> CODE</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Organization / Guild -->
+            <div class="guild-section animate-on-scroll">
+                <h3 class="guild-title"><i class="fas fa-shield-alt"></i> GUILD HISTORY</h3>
+                <div class="guild-grid">
+                    <div class="guild-card">
+                        <div class="guild-icon"><i class="fas fa-first-aid"></i></div>
+                        <div class="guild-info">
+                            <h4>Palang Merah Remaja (PMR)</h4>
+                            <span class="guild-role">Anggota Divisi Lapangan</span>
+                            <span class="guild-period">2022 - 2025</span>
+                            <p>Berpartisipasi aktif dalam kegiatan kepalangmerahan, pelatihan pertolongan pertama,
+                                dan bakti sosial di lapangan.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== JOIN PARTY (KONTAK) ==================== -->
+    <section id="kontak" class="g-section">
+        <div class="g-container">
+            <div class="g-section-header animate-on-scroll">
+                <span class="g-section-tag">// JOIN_PARTY</span>
+                <h2 class="g-section-title">HUBUNGI <span class="neon-text">SAYA</span></h2>
+                <p class="g-section-sub">Mau kolaborasi atau sekadar ngobrol soal tech? Let's connect!</p>
+            </div>
+
+            <div class="contact-grid">
+                <div class="contact-panel animate-on-scroll">
+                    <h3 class="contact-heading"><i class="fas fa-satellite-dish"></i> CONTACT CHANNELS</h3>
+                    <p class="contact-desc">
+                        Selalu terbuka untuk peluang baru, proyek kolaborasi, atau sekadar berdiskusi
+                        tentang teknologi & gaming. Send your request!
+                    </p>
+                    <div class="contact-items">
+                        <div class="contact-item">
+                            <div class="ci-icon"><i class="fas fa-envelope"></i></div>
+                            <div>
+                                <span class="ci-label">Email (Primary Channel)</span>
+                                <a class="ci-val" href="mailto:muhammad.iqbal57.tif425@polban.ac.id">
+                                    muhammad.iqbal57.tif425@polban.ac.id
+                                </a>
+                            </div>
+                        </div>
+                        <div class="contact-item">
+                            <div class="ci-icon"><i class="fas fa-phone"></i></div>
+                            <div>
+                                <span class="ci-label">Phone (Quick Call)</span>
+                                <a class="ci-val" href="tel:+6281379434383">+62 813 7943 4383</a>
+                            </div>
+                        </div>
+                        <div class="contact-item">
+                            <div class="ci-icon"><i class="fas fa-map-marker-alt"></i></div>
+                            <div>
+                                <span class="ci-label">Location (Server Region)</span>
+                                <span class="ci-val">Bandung Barat, Indonesia</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="contact-socials">
+                        <a href="https://github.com/ball-droid" target="_blank" class="cs-link">
+                            <i class="fab fa-github"></i>
+                        </a>
+                        <a href="https://www.instagram.com/muhammadiqbal_0710" target="_blank" class="cs-link">
+                            <i class="fab fa-instagram"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Quote Panel -->
+                <div class="quote-panel animate-on-scroll">
+                    <div class="quote-icon"><i class="fas fa-quote-left"></i></div>
+                    <blockquote class="gamer-quote">
+                        "The power of Artificial Intelligence is not to replicate human intelligence,
+                        but to expand the boundaries of human creativity and solve problems at an unprecedented scale."
+                    </blockquote>
+                    <div class="quote-author">
+                        <span class="qa-tag">— AI/ML Engineering Philosophy</span>
+                    </div>
+                    <div class="quote-decorations">
+                        <span class="qd-line"></span>
+                        <i class="fas fa-microchip"></i>
+                        <span class="qd-line"></span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== FOOTER ==================== -->
+    <footer class="g-footer">
+        <div class="g-container">
+            <div class="footer-main">
+                <div class="footer-brand">
+                    <a href="#home" class="g-nav-logo">
+                        <i class="fas fa-gamepad"></i>
+                        <span class="logo-name">BALL<span class="logo-accent">-DROID</span></span>
+                    </a>
+                    <p>Building systems, grinding XP every day.</p>
+                </div>
+                <div class="footer-links">
+                    <a href="#home">HOME</a>
+                    <a href="#profil">PROFILE</a>
+                    <a href="#skills">SKILL TREE</a>
+                    <a href="#penugasan">MISSIONS</a>
+                    <a href="#portofolio">ACHIEVEMENTS</a>
+                    <a href="#kontak">JOIN PARTY</a>
+                </div>
+                <div class="footer-social">
+                    <a href="https://github.com/ball-droid" target="_blank"><i class="fab fa-github"></i></a>
+                    <a href="https://www.instagram.com/muhammadiqbal_0710" target="_blank"><i
+                            class="fab fa-instagram"></i></a>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>© 2026 BALL-DROID // All Rights Reserved // <span class="neon-text">GG WP</span></p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Back to Top -->
+    <button id="back-to-top" class="g-back-top" aria-label="Back to Top">
+        <i class="fas fa-chevron-up"></i>
+    </button>
+
+    <!-- Main Gamer Script -->
+    <script src="js/gamer-main.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,48 @@
+/* ============================================================
+   GAMER THEME — CSS VARIABLES
+   ============================================================ */
+:root {
+    /* === CORE COLORS === */
+    --bg-primary:    #050810;
+    --bg-secondary:  #0a0d1a;
+    --bg-card:       #0e1225;
+    --bg-card-hover: #141830;
+
+    /* === NEON ACCENTS === */
+    --neon-cyan:    #00f5ff;
+    --neon-purple:  #bf00ff;
+    --neon-green:   #39ff14;
+    --neon-red:     #ff3131;
+    --neon-orange:  #ff7c00;
+    --neon-yellow:  #ffe600;
+
+    /* === GLOW COLORS === */
+    --glow-cyan:    0 0 8px #00f5ff, 0 0 20px #00f5ff55, 0 0 40px #00f5ff22;
+    --glow-purple:  0 0 8px #bf00ff, 0 0 20px #bf00ff55, 0 0 40px #bf00ff22;
+    --glow-green:   0 0 8px #39ff14, 0 0 20px #39ff1455, 0 0 40px #39ff1422;
+
+    /* === TEXT COLORS === */
+    --text-primary:   #e8eaf6;
+    --text-secondary: #8892b0;
+    --text-muted:     #4a5568;
+
+    /* === BORDER COLORS === */
+    --border-default: #1e2440;
+    --border-neon:    #00f5ff44;
+
+    /* === FONTS === */
+    --font-display: 'Orbitron', monospace;
+    --font-body:    'Rajdhani', sans-serif;
+    --font-mono:    'Share Tech Mono', monospace;
+
+    /* === SIZING === */
+    --nav-height:  70px;
+    --radius-sm:   4px;
+    --radius-md:   8px;
+    --radius-lg:   16px;
+
+    /* === TRANSITIONS === */
+    --trans-fast:   0.15s ease;
+    --trans-normal: 0.3s ease;
+    --trans-slow:   0.5s ease;
+}
